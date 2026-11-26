@@ -20,4 +20,4 @@ scoreboard players set @a deaths 0
 scoreboard players set mineboost winner 0
 
 # フェーズ
-scoreboard players set ngtk_phase phase 1
+scoreboard players set mineboost phase 1
