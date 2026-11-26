@@ -12,8 +12,7 @@ scoreboard players set @a deaths 0
 # tp・リス固定
 tp @a[team=red] @e[limit=1,name=red_spawn,type=armor_stand]
 tp @a[team=blue] @e[limit=1,name=blue_spawn,type=armor_stand]
-spawnpoint @a[team=red] ~ ~1 ~
-spawnpoint @a[team=blue] ~ ~1 ~
+execute as @a at @s run spawnpoint @s ~ ~ ~
 
 # アイテム配布
 clear @a[team=!ignore]
