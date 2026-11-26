@@ -56,9 +56,6 @@
 
 ## 既知の問題
 
-- リス保護のinvisibleが点滅する
-- リスがうまく固定できていない
-
 ### Overview
 
 - 初期化
@@ -150,6 +147,7 @@
     - `execute if score mineboost phase matches 3 if score 青チーム ticket matches ..0 run function mb:on/phase4_end_game`
   - （手動）時間経過でPhaseを4に（試合終了）
     - `execute if score mineboost phase matches 3 if score ngtk_counter ngtk_counter_end matches 1 run function mb:on/phase4_end_game`
+
 - 試合終了処理
   - 勝利判定
   - サウンド
@@ -161,10 +159,31 @@
     - `execute if score mineboost phase matches ..1 run effect give @a[team=!ignore] minecraft:weakness 1 3 true`
 - Phase 2, 3 常時実行
   - リス保護
-    - `execute if score mineboost phase matches 2..3 at @e[limit=1,name=red_spawn,type=armor_stand] run effect give @a[team=blue, distance=..10] blindness 1 1`
-    - `execute if score mineboost phase matches 2..3 at @e[limit=1,name=blue_spawn,type=armor_stand] run effect give @a[team=red, distance=..10] blindness 1 1`
-    - `execute if score mineboost phase matches 2..3 at @e[limit=1,name=red_spawn,type=armor_stand] run effect give @a[team=blue, distance=..10] weakness 1 1`
-    - `execute if score mineboost phase matches 2..3 at @e[limit=1,name=blue_spawn,type=armor_stand] run effect give @a[team=red, distance=..10] weakness 1 1`
+
+    ```リス保護
+    # 範囲判定用タグのリセット
+    tag @a[tag=spawn_inside] remove spawn_inside
+
+    # 敵がリス周辺にいるか判定
+    execute if score mineboost phase matches 2..3 at @e[limit=1,name=red_spawn,type=armor_stand] run tag @a[team=blue,distance=..10] add spawn_inside
+    execute if score mineboost phase matches 2..3 at @e[limit=1,name=blue_spawn,type=armor_stand] run tag @a[team=red,distance=..10] add spawn_inside
+
+    # 盲目・弱体化
+    effect give @a[tag=spawn_inside] blindness 2 1 
+    effect give @a[tag=spawn_inside] weakness 1 1
+
+    # ゲームモード変更対象を記録
+    tag @a[tag=spawn_inside,gamemode=survival] add spawn_protected
+
+    # アドベンチャーモードに変更
+    gamemode adventure @a[tag=spawn_inside,tag=spawn_protected,gamemode=survival]
+
+    # 範囲外に出たらサバイバルに戻す
+    gamemode survival @a[tag=spawn_protected,tag=!spawn_inside,gamemode=adventure]
+
+    # 管理用タグを解除
+    tag @a[tag=spawn_protected,tag=!spawn_inside] remove spawn_protected
+    ```
 
 - 常時起動
   - （手動）ビーコンから5マス離れた人にタグ付与
@@ -174,3 +193,5 @@
     - `execute at @e[name=beacon,type=armor_stand] run tag @a[distance=..8] remove MB_drop_up`
   - （手動）残り時間の表示
     - `title @a actionbar [{"text":"残り ","color":"white"},{"score":{"name":"ngtk_counter","objective":"ngtk_counter_m"}},{"text":"分"},{"score":{"name":"ngtk_counter","objective":"ngtk_counter_s"}},{"text":"秒"}]`
+  - （手動）湧き位置の保護
+    - `function mb:position/keep_spawn`
