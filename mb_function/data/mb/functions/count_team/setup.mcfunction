@@ -1,0 +1,1 @@
+scoreboard objectives add team_count dummy

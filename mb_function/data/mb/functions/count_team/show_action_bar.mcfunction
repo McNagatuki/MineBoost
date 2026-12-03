@@ -1,0 +1,1 @@
+title @a actionbar [{"text":"赤チーム ","color":"red"},{"score":{"name":"赤チーム","objective":"team_count"}},{"text":"人"},{"text":"  青チーム ","color":"blue"},{"score":{"name":"青チーム","objective":"team_count"}},{"text":"人"}]
