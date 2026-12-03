@@ -183,6 +183,6 @@
     - `execute at @e[name=beacon,type=armor_stand] run tag @a[distance=..8] remove MB_speed_up`
     - `execute at @e[name=beacon,type=armor_stand] run tag @a[distance=..8] remove MB_drop_up`
   - （手動）残り時間の表示
-    - `title @a actionbar [{"text":"残り ","color":"white"},{"score":{"name":"ngtk_counter","objective":"ngtk_counter_m"}},{"text":"分"},{"score":{"name":"ngtk_counter","objective":"ngtk_counter_s"}},{"text":"秒"}]`
+    - `function mb:show_time`
   - （手動）湧き位置の保護
     - `function mb:position/keep_spawn`
