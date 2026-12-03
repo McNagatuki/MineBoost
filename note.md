@@ -177,7 +177,7 @@
     ```
 
 - 常時起動
-  - （手動）ビーコンから5マス離れた人にタグ付与
+  - （手動）ビーコンから12マス離れた人にタグ付与
     - `execute at @e[name=beacon,type=armor_stand] run tag @a[distance=12..,team=red] add MB_speed_up`
     - `execute at @e[name=beacon,type=armor_stand] run tag @a[distance=12..,team=blue] add MB_drop_up`
     - `execute at @e[name=beacon,type=armor_stand] run tag @a[distance=..12] remove MB_speed_up`
