@@ -5,6 +5,9 @@ function mb:counter/setup
 # ビーコン
 function mb:beacon/setup
 
+# チーム人数
+function mb:count_team/setup
+
 # ワールドボーダ
 # function sgg:area/setup
 
