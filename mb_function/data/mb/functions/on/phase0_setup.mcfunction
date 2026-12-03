@@ -36,6 +36,7 @@ scoreboard objectives setdisplay sidebar ticket
 # function sgg:height/setup
 
 # ゲームルール
+gamerule doDaylightCycle false
 gamerule commandBlockOutput false
 defaultgamemode adventure
 # gamerule keepInventory true
