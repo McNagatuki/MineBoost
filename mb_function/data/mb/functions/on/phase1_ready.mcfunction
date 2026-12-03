@@ -21,9 +21,6 @@ give @a[team=!ignore] minecraft:cooked_beef 64
 # ゲームモード変更
 gamemode adventure @a[team=!ignore]
 
-# 死亡カウント初期化
-scoreboard players set @a deaths 0
-
 # 勝利チーム初期化
 scoreboard players set mineboost winner 0
 
