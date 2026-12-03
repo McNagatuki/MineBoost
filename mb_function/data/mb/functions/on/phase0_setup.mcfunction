@@ -15,6 +15,8 @@ team add blue
 
 team modify red color red
 team modify blue color blue 
+team modify red friendlyFire false
+team modify blue friendlyFire false
 
 # ゲーム用スコアボード
 scoreboard objectives add phase dummy
