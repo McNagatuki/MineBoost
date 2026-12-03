@@ -5,6 +5,7 @@
 - リス空間を作成
 - リス地にブロックを設置（羊毛と岩盤）
 - リス地とビーコンにアーマースタンド設置
+- ワールドスポーン設定
 
 ## ルール
 
@@ -178,10 +179,10 @@
 
 - 常時起動
   - （手動）ビーコンから5マス離れた人にタグ付与
-    - `execute at @e[name=beacon,type=armor_stand] run tag @a[distance=8..,team=red] add MB_speed_up`
-    - `execute at @e[name=beacon,type=armor_stand] run tag @a[distance=8..,team=blue] add MB_drop_up`
-    - `execute at @e[name=beacon,type=armor_stand] run tag @a[distance=..8] remove MB_speed_up`
-    - `execute at @e[name=beacon,type=armor_stand] run tag @a[distance=..8] remove MB_drop_up`
+    - `execute at @e[name=beacon,type=armor_stand] run tag @a[distance=12..,team=red] add MB_speed_up`
+    - `execute at @e[name=beacon,type=armor_stand] run tag @a[distance=12..,team=blue] add MB_drop_up`
+    - `execute at @e[name=beacon,type=armor_stand] run tag @a[distance=..12] remove MB_speed_up`
+    - `execute at @e[name=beacon,type=armor_stand] run tag @a[distance=..12] remove MB_drop_up`
   - （手動）残り時間の表示
     - `function mb:show_time`
   - （手動）湧き位置の保護
