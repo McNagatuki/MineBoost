@@ -23,11 +23,13 @@ scoreboard objectives add phase dummy
 scoreboard objectives add ticket dummy
 scoreboard objectives add deaths deathCount
 scoreboard objectives add winner dummy
+scoreboard objectives add clear_timer dummy
 scoreboard players set mineboost phase 0
 scoreboard players set 赤チーム ticket 0
 scoreboard players set 青チーム ticket 0
 scoreboard players set @a deaths 0
 scoreboard players set mineboost winner 0
+scoreboard players set timer clear_timer 0
 
 scoreboard objectives modify ticket displayname "チケット"
 scoreboard objectives setdisplay sidebar ticket

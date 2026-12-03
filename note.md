@@ -161,6 +161,20 @@
 - Phase 2, 3 常時実行
   - リス保護
     - `execute if score mineboost phase matches 2..3 run function mb:respawn_protection`
+  - 10秒に一回アイテムを消す
+
+    ```command
+    execute if score mineboost phase matches 2..3 run scoreboard players add timer clear_timer 1
+    execute if score timer clear_timer matches 200.. run kill @e[type=minecraft:item,nbt={Item:{id:"minecraft:dirt"}}]
+    execute if score timer clear_timer matches 200.. run kill @e[type=minecraft:item,nbt={Item:{id:"minecraft:cobblestone"}}]
+    execute if score timer clear_timer matches 200.. run kill @e[type=minecraft:item,nbt={Item:{id:"minecraft:cobbled_deepslate"}}]
+    execute if score timer clear_timer matches 200.. run kill @e[type=minecraft:item,nbt={Item:{id:"minecraft:granite"}}]
+    execute if score timer clear_timer matches 200.. run kill @e[type=minecraft:item,nbt={Item:{id:"minecraft:tuff"}}]
+    execute if score timer clear_timer matches 200.. run kill @e[type=minecraft:item,nbt={Item:{id:"minecraft:diorite"}}]
+    execute if score timer clear_timer matches 200.. run kill @e[type=minecraft:item,nbt={Item:{id:"minecraft:andesite"}}]
+    execute if score timer clear_timer matches 200.. run kill @e[type=minecraft:item,nbt={Item:{id:"minecraft:gravel"}}]
+    execute if score timer clear_timer matches 200.. run scoreboard players set timer clear_timer 0
+    ```
 
 - 常時起動
   - （手動）ビーコンから5マス離れた人にタグ付与
