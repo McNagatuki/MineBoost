@@ -3,3 +3,6 @@ build/
 run/
 .idea/
 *.iml
+
+bin/
+mb_function/mb_function.zip
